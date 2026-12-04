@@ -1,0 +1,13 @@
+{
+  "path": "/contact",
+  "title": "Contact Slowverb | Wedding Music Enquiries & Bookings | Wedding Music – SLOWVERB",
+  "description": "Get in touch with Slowverb to enquire about wedding music and event entertainment. Share your date, location and vision, and connect with a refined acoustic duo offering ceremony, cocktail hour and reception music across the Hunter Valley and NSW.",
+  "canonical": "https://www.slowverb.com.au/contact",
+  "kicker": "Contact",
+  "headingHtml": "<em>The Music</em> <strong>Sounds better with you</strong>",
+  "action": "https://formspree.io/f/xnjneqog",
+  "redirect": "/thanks",
+  "subject": "New website enquiry",
+  "formType": "Slowverb Enquiry",
+  "submit": "Submit"
+}

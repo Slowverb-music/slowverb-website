@@ -1,0 +1,31 @@
+{
+  "name": "SLOWVERB",
+  "siteUrl": "https://www.slowverb.com.au",
+  "language": "en-AU",
+  "enquiryForm": "https://formspree.io/f/xnjneqog",
+  "referralForm": "https://formspree.io/f/mbdzkyyj",
+  "headerNav": [
+    {"label": "Home", "href": "/"},
+    {"label": "Packages", "href": "/packages"},
+    {"label": "Listen", "href": "/listen"},
+    {"label": "Contact", "href": "/contact"},
+    {"label": "Refer a Couple", "href": "/refer-a-couple"}
+  ],
+  "footerNav": [
+    {"label": "Home", "href": "/home"},
+    {"label": "Packages", "href": "/packages"},
+    {"label": "Listen", "href": "/listen"},
+    {"label": "Contact", "href": "/contact"},
+    {"label": "Refer a Couple", "href": "/refer-a-couple"}
+  ],
+  "footerSlogan": {
+    "line1": "Memories for a lifetime",
+    "line2": "Soundtracked"
+  },
+  "social": [
+    {"name": "Instagram", "href": "https://www.instagram.com/slowverb.sounds/"},
+    {"name": "Facebook", "href": "https://www.facebook.com/profile.php?id=61584806340933"},
+    {"name": "TikTok", "href": "https://www.tiktok.com/@slowverb.sounds"},
+    {"name": "YouTube", "href": "https://www.youtube.com/@slowverb.sounds"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "path": "/refer-a-couple",
+  "title": "Refer a Couple | Wedding Music – SLOWVERB",
+  "description": "Know a couple getting married? If they book us, we’ll shout you a $100 dinner at a local Newcastle spot.",
+  "canonical": "https://www.slowverb.com.au/refer-a-couple",
+  "heading": "Know a couple getting married? Enjoy Dinner On Us",
+  "subhead": ["Know someone getting married?", "If they book us, we’ll shout you a $100 dinner at a local Newcastle spot"],
+  "how": {
+    "title": "How It Works",
+    "image": "pav-cafe.jpg",
+    "alt": "The Pavilion Kitchen, Newcastle",
+    "steps": [
+      {"icon": "people", "title": "1. Refer a couple", "text": "Submit their details below"},
+      {"icon": "ring", "title": "2. They book Slowverb", "text": "Once their deposit is paid"},
+      {"icon": "glass", "title": "3. You get dinner on us", "text": "You'll receive a $100 gift voucher on us for a partnering local restaurant"}
+    ]
+  },
+  "partner": {
+    "text": "This month we are stoked to be partnering with The Pavilion Kitchen !",
+    "linkLabel": "Discover The Pavilion Kitchen",
+    "link": "https://www.instagram.com/thepavkitchen?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    "logo": "pav-logo.png",
+    "logoAlt": "The Pavilion Kitchen",
+    "photo": "pav-interior.jpg",
+    "photoAlt": "The Pavilion Kitchen, Newcastle"
+  },
+  "action": "https://formspree.io/f/mbdzkyyj",
+  "redirect": "/referral-thanks",
+  "subject": "🎉 New Slowverb Referral",
+  "formType": "Slowverb Referral",
+  "submit": "Submit Referral"
+}

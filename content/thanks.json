@@ -1,0 +1,23 @@
+{
+  "enquiry": {
+    "path": "/thanks",
+    "title": "Thank You | Slowverb Wedding Music Enquiry | Wedding Music – SLOWVERB",
+    "description": "Thanks for reaching out to Slowverb. Your wedding music enquiry has been received and we’ll be in touch shortly. In the meantime, listen to Slowverb’s curated selections and get a feel for the sound.",
+    "canonical": "https://www.slowverb.com.au/thanks",
+    "message": "Thanks so much for reaching out. We’ll be in touch shortly 🤍",
+    "showSocial": true
+  },
+  "referral": {
+    "path": "/referral-thanks",
+    "title": "Thank You | Slowverb Wedding Music Enquiry | Wedding Music – SLOWVERB",
+    "description": "Thanks for reaching out to Slowverb. Your wedding music enquiry has been received and we’ll be in touch shortly. In the meantime, listen to Slowverb’s curated selections and get a feel for the sound.",
+    "canonical": "https://www.slowverb.com.au/referral-thanks",
+    "message": "Thanks so much for the referral. We’ve received it and will be in touch if they book with us 🤍",
+    "note": "If the couple books Slowverb and pays their deposit, we’ll be in touch about your dinner reward.",
+    "showSocial": true
+  },
+  "playlist": {
+    "id": "33NRqVy8RjNefUxocdTvzF",
+    "title": "SLOWVERB SELECTS"
+  }
+}
