@@ -17,7 +17,7 @@ DIST = ROOT / "dist"
 TEMPLATE = Template((ROOT / "src" / "templates" / "base.html").read_text())
 
 WEB_IMAGES = {
-    "hero.jpg": ("hero.png", 2000, "JPEG"),
+    "hero.jpg": ("hero.png", 2200, "JPEG"),
     "pkg-guitar.jpg": ("pkg-guitar.jpg", 800, "JPEG"),
     "pkg-tree.jpg": ("pkg-tree.jpg", 1600, "JPEG"),
     "pkg-indoor.jpg": ("pkg-indoor.jpg", 1800, "JPEG"),
@@ -50,7 +50,8 @@ def optimise():
         if kind == "JPEG":
             if image.mode != "RGB":
                 image = image.convert("RGB")
-            image.save(target, "JPEG", quality=82, optimize=True)
+            quality = 92 if dest == "hero.jpg" else 82
+            image.save(target, "JPEG", quality=quality, optimize=True)
         else:
             image.save(target, "PNG", optimize=True)
     for video in ("landing-page.mp4", "services-djing.mp4"):
@@ -84,7 +85,7 @@ def header(site, current):
         current_attr = ' aria-current="page"' if item["href"] == current else ""
         pills.append(f'<li><a href="{e(item["href"])}"{current_attr}>{e(item["label"])}</a></li>')
     return f'''<header class="site-header">
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       <ul class="nav-pills">{''.join(pills)}</ul>
       <div class="lang" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 6 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-6-3.8-9s1.3-6.2 3.8-9z"/></svg> English</div>
     </header>'''
