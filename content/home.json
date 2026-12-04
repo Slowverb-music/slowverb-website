@@ -1,0 +1,26 @@
+{
+  "path": "/",
+  "alsoAt": ["/home"],
+  "title": "Slowverb Wedding Duo | Acoustic, Band & DJ – Hunter Valley NSW",
+  "description": "Slowverb is a refined Hunter Valley wedding duo offering acoustic, duo band and DJ entertainment in one seamless package. From ceremony to last dance, Slowverb creates beautifully paced, unforgettable musical moments for weddings and private events.",
+  "canonical": "https://www.slowverb.com.au",
+  "hero": {
+    "image": "hero.jpg",
+    "alt": "Slowverb",
+    "heading": "Acoustic, duo & DJ entertainment in one place"
+  },
+  "intro": {
+    "line1": "Memories for a Lifetime",
+    "line2": "Soundtracked",
+    "paragraphs": [
+      "Slowverb is a refined and versatile wedding duo creating unforgettable musical moments from “I do” to the last dance. With hundreds of performances across weddings and private events, Slowverb brings a calm confidence and musical intuition that allows each celebration to feel effortless, personal, and perfectly paced. Based in the Hunter Valley, the duo is trusted for their ability to read the room and shape the atmosphere, whether that means intimate acoustic ceremony music, laid-back cocktail vibes, or an energetic reception that keeps guests on their feet.",
+      "You need Slowverb for your Ceremony, Canapes, Dinner, Cocktail party or Reception. Intentional music, delivered with restraint, flow, and feeling."
+    ],
+    "button": {"label": "Listen", "href": "/listen"}
+  },
+  "video": {
+    "file": "landing-page.mp4",
+    "heading": "View Packages",
+    "button": {"label": "View Packages", "href": "/packages"}
+  }
+}
