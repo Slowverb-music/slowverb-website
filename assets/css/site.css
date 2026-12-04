@@ -20,11 +20,11 @@
   src: url("../fonts/open-sans-700-normal-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: Tinos;
+  font-family: "IM Fell English";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/tinos-400-italic-latin.woff2") format("woff2");
+  src: url("../fonts/im-fell-english-400-italic-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Open Sans";
@@ -240,11 +240,12 @@ button, input, select, textarea { font-family: inherit; }
 .slogan-sans { max-width: 824px; }
 .slogan-serif {
   margin: 0;
-  font-family: Tinos, "Times New Roman", serif;
+  font-family: "IM Fell English", Palatino, "Palatino Linotype", Georgia, serif;
   font-style: italic;
   font-weight: 400;
+  font-synthesis: none;
   font-size: clamp(38px, 7vw, 140px);
-  line-height: 0.89;
+  line-height: 1.05;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--accent);
@@ -411,12 +412,13 @@ button, input, select, textarea { font-family: inherit; }
 .footer-nav a:hover { opacity: 0.7; }
 .footer-slogan { justify-self: end; text-align: left; }
 .footer-slogan .f1 {
-  font-family: Tinos, "Times New Roman", serif;
+  font-family: "IM Fell English", Palatino, "Palatino Linotype", Georgia, serif;
   font-style: italic;
   font-weight: 400;
+  font-synthesis: none;
   font-size: clamp(18px, 1.6vw, 26px);
   letter-spacing: 0.018em;
-  line-height: 1.15;
+  line-height: 1.2;
   opacity: 0.9;
 }
 .footer-slogan .f2 {
