@@ -134,14 +134,6 @@ def social_icons(site):
     return f'<div class="socials">{"".join(links)}</div>'
 
 
-def step_icon(name):
-    if name == "people":
-        return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7eb0c8" stroke-width="1.6"><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="9" r="1.8"/><path d="M4.5 18c.6-2.4 2.4-3.6 4.5-3.6S13 15.6 13.6 18M13 18c.3-1.8 1.5-2.8 3.2-2.8 1.6 0 2.7.9 3.2 2.8"/></svg>'
-    if name == "ring":
-        return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f3e6d8" stroke-width="1.6"><circle cx="12" cy="14" r="5"/><path d="M12 9V4.5M10.2 5.2l1.8-1.4 1.8 1.4"/></svg>'
-    return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e9ceb0" stroke-width="1.6"><path d="M8 10c0-3 2-5 4-5s4 2 4 5c2 0 3 2 2 4H6c-1-2 0-4 2-4z"/><path d="M9 14c.3 2 1.4 4 3 4s2.7-2 3-4"/></svg>'
-
-
 def enquiry_form(contact):
     return f'''<div class="form-wrap"><form id="sv-form" class="sv-form" action="{e(contact["action"])}" method="POST" data-redirect="{e(prefix(contact["redirect"]))}">
       <div class="sv-hp" aria-hidden="true"><label for="sv_website">Website</label><input id="sv_website" name="website" type="text" data-honeypot autocomplete="off" tabindex="-1"></div>
@@ -170,30 +162,6 @@ def enquiry_form(contact):
       <input type="hidden" name="_redirect" value="{e(prefix(contact["redirect"]))}">
       <button class="sv-btn" type="submit">{e(contact["submit"])}</button>
     </form></div>'''
-
-
-def referral_form(page):
-    return f'''<form id="sv-referral-form" class="sv-form" action="{e(page["action"])}" method="POST" data-redirect="{e(prefix(page["redirect"]))}">
-      <div class="sv-hp" aria-hidden="true"><label for="sv_ref_website">Website</label><input id="sv_ref_website" name="website" type="text" data-honeypot autocomplete="off" tabindex="-1"></div>
-      <input type="hidden" data-started name="sv_started" value="">
-      <div class="sv-grid sv-two">
-        <div class="sv-field"><label for="referrerName">Your Name <span>*</span></label><input id="referrerName" name="Referrer Name" type="text" placeholder="Enter your full name" required></div>
-        <div class="sv-field"><label for="referrerEmail">Your Email <span>*</span></label><input id="referrerEmail" name="Referrer Email" type="email" placeholder="Enter your email" required></div>
-      </div>
-      <div class="sv-field"><label for="coupleNames">Couple's Names <span>*</span></label><input id="coupleNames" name="Couple Names" type="text" placeholder="Enter the couple's names" required></div>
-      <div class="sv-field"><label for="coupleEmail">Couple's Email</label><input id="coupleEmail" name="Couple Email" type="email" placeholder="If known"></div>
-      <div class="sv-grid sv-two">
-        <div class="sv-field"><label for="weddingDate">Wedding Date</label><input id="weddingDate" name="Wedding Date" type="date"></div>
-        <div class="sv-field"><label for="venue">Wedding Venue</label><input id="venue" name="Wedding Venue" type="text" placeholder="If known"></div>
-      </div>
-      <div class="sv-field"><label for="relationship">How do you know them?</label><select id="relationship" name="Relationship to Couple"><option value="" disabled selected>Select an option</option><option>Friend</option><option>Family</option><option>Work</option><option>Wedding guest</option><option>Other</option></select></div>
-      <div class="sv-field"><label for="notes">Anything else you'd like us to know?</label><textarea id="notes" name="Referral Notes" placeholder="Optional"></textarea></div>
-      <input type="hidden" name="_subject" value="{e(page["subject"])}">
-      <input type="hidden" name="Form Type" value="{e(page["formType"])}">
-      <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-      <input type="hidden" name="_redirect" value="{e(prefix(page["redirect"]))}">
-      <button class="sv-btn" type="submit">{e(page["submit"])}</button>
-    </form>'''
 
 
 def package_card(block):
@@ -298,29 +266,6 @@ def contact_page(page):
     {enquiry_form(page)}'''
 
 
-def referral_page(page):
-    steps = "".join(
-        f'<div class="step">{step_icon(step["icon"])}<strong>{e(step["title"])}</strong><span>{e(step["text"])}</span></div>'
-        for step in page["how"]["steps"]
-    )
-    subs = "".join(f"<p>{e(line)}</p>" for line in page["subhead"])
-    partner = page["partner"]
-    return f'''<section class="refer-hero"><h3>{e(page["heading"])}</h3>{subs}</section>
-    <section class="how">
-      <div class="how-copy"><h2>{e(page["how"]["title"])}</h2>{steps}</div>
-      <div class="split-media"><img src="{e(prefix("/assets/img/" + page["how"]["image"]))}" alt="{e(page["how"]["alt"])}"></div>
-    </section>
-    <section class="partner">
-      <div>{referral_form(page)}</div>
-      <div class="partner-copy">
-        <p>{e(partner["text"])}</p>
-        <p><a href="{e(partner["link"])}">{e(partner["linkLabel"])}</a></p>
-        <img src="{e(prefix("/assets/img/" + partner["logo"]))}" alt="{e(partner["logoAlt"])}">
-      </div>
-    </section>
-    <div class="wide-photo"><img src="{e(prefix("/assets/img/" + partner["photo"]))}" alt="{e(partner["photoAlt"])}"></div>'''
-
-
 def thanks_page(page, playlist, site):
     note = f'<p>{e(page["note"])}</p>' if page.get("note") else ""
     social = social_icons(site) if page.get("showSocial") else ""
@@ -382,6 +327,25 @@ def sitemap(urls):
     )
 
 
+def redirect_home(home_url):
+    """Retired URL. Always noindex, including the custom-domain build."""
+    return f'''<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slowverb</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url={e(home_url)}">
+  <link rel="canonical" href="https://www.slowverb.com.au/">
+</head>
+<body>
+  <p><a href="{e(home_url)}">Continue to Slowverb</a></p>
+</body>
+</html>
+'''
+
+
 def main():
     global BASE
     parser = argparse.ArgumentParser(description="Build the Slowverb static site into dist/.")
@@ -406,7 +370,6 @@ def main():
     packages = load("packages.json")
     listen = load("listen.json")
     contact = load("contact.json")
-    referral = load("referral.json")
     thanks = load("thanks.json")
     utility = load("utility.json")
 
@@ -416,14 +379,15 @@ def main():
         "/packages": (packages, packages_page(packages)),
         "/listen": (listen, listen_page(listen)),
         "/contact": (contact, contact_page(contact)),
-        "/refer-a-couple": (referral, referral_page(referral)),
         "/thanks": (thanks["enquiry"], thanks_page(thanks["enquiry"], thanks["playlist"], site)),
-        "/referral-thanks": (thanks["referral"], thanks_page(thanks["referral"], thanks["playlist"], site)),
         "/image-host": (utility["imageHost"], image_host(utility["imageHost"])),
         "/new-page": (utility["newPage"], '<div class="empty-page"></div>'),
     }
     for path, (meta, content) in pages.items():
         write_page(path, render(site, meta, content, path))
+    home_url = prefix("/")
+    for old in ("/refer-a-couple", "/referral-thanks"):
+        write_page(old, redirect_home(home_url))
     sitemap(["https://www.slowverb.com.au" + ("" if path == "/" else path) for path in pages])
     print(f"Built {len(pages)} URLs into {DIST}")
 

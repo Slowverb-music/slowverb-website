@@ -122,8 +122,9 @@ Do these in order. The website change and the email DNS are separate. Do not del
 | --- | --- | --- |
 | `/` | Same page | Canonical home |
 | `/home` | Same HTML as `/`, canonical still `/` | Footer already links here. Do not 404 it |
-| `/packages`, `/listen`, `/contact`, `/refer-a-couple` | Same paths | In the nav |
-| `/thanks`, `/referral-thanks` | Same paths | Form targets. Not in the nav |
+| `/packages`, `/listen`, `/contact` | Same paths | In the nav |
+| `/thanks` | Same path | Enquiry form target. Not in the nav |
+| `/refer-a-couple`, `/referral-thanks` | Redirect to `/` | Offer withdrawn 4 December 2026. Not in the nav or the sitemap |
 | `/image-host` | Same path, not in the nav | Logos |
 | `/new-page` | Same path, not in the nav | Empty unless Sam deletes it later |
 | `/cart` | Do not rebuild commerce | Optional: a simple page that explains there is no shop, only if something still links to it |

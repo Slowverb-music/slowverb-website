@@ -34,7 +34,9 @@ Pillow is only needed to rebuild image derivatives. The committed `dist/` folder
 
 ## Forms
 
-The enquiry form posts to `https://formspree.io/f/xnjneqog` and the script sends people to `/thanks`. The referral form posts to `https://formspree.io/f/mbdzkyyj` and sends people to `/referral-thanks`. Both use AJAX, an off-screen honeypot, Formspree’s `_gotcha` field, and a three-second timer. The enquiry form also checks that the two email fields match, then removes the confirm field before sending.
+The enquiry form posts to `https://formspree.io/f/xnjneqog` and the script sends people to `/thanks`. It uses AJAX, an off-screen honeypot, Formspree’s `_gotcha` field, and a three-second timer. It also checks that the two email fields match, then removes the confirm field before sending.
+
+The Refer a Couple offer has been withdrawn. `/refer-a-couple` and `/referral-thanks` redirect to `/`. The old copy is in `content/archive/`. See `docs/CHANGELOG.md`.
 
 No test was submitted. Do that yourself before launch:
 
@@ -43,15 +45,14 @@ No test was submitted. Do that yourself before launch:
 3. Match the emails, submit, and confirm you land on `/thanks`.
 4. Confirm the Formspree email arrived, without a confirm-email field, and that `Form Type` is `Slowverb Enquiry`.
 5. Fill the hidden website field (or submit in under three seconds) and confirm nothing is delivered.
-6. Repeat a successful send on `/refer-a-couple` and confirm `/referral-thanks` and the referral inbox.
-7. Check the form at a phone width: one column, button reachable.
+6. Check the form at a phone width: one column, button reachable.
 
 ## Invisible differences from the live HTML
 
 These do not change the layout. They are listed so a later SEO pass knows what already moved.
 
 - Alt text where Squarespace had none: the hero is “Slowverb” (the wordmark in the photo), the Pavilion pictures name The Pavilion Kitchen, and the two small logos are “Slowverb”. The three packages photos keep the live alt text.
-- `/refer-a-couple` has a meta description taken from the sentence already on the page. `/image-host` and `/new-page` still have no description.
+- `/image-host` and `/new-page` still have no description. `/refer-a-couple` and `/referral-thanks` are redirects to `/` and are marked `noindex`.
 - The five films are the same YouTube videos, embedded directly instead of through Squarespace’s embed.ly wrapper.
 - Playfair Display, Inter, and Cormorant Garamond are files in the repo. The live CSS names those families, but Squarespace only delivers Open Sans and Epilogue, so the slogan depended on fonts installed on the visitor’s computer.
 - The share image is the local hero, not a Squarespace CDN URL.

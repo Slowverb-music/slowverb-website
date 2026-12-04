@@ -3,20 +3,17 @@
   "siteUrl": "https://www.slowverb.com.au",
   "language": "en-AU",
   "enquiryForm": "https://formspree.io/f/xnjneqog",
-  "referralForm": "https://formspree.io/f/mbdzkyyj",
   "headerNav": [
     {"label": "Home", "href": "/"},
     {"label": "Packages", "href": "/packages"},
     {"label": "Listen", "href": "/listen"},
-    {"label": "Contact", "href": "/contact"},
-    {"label": "Refer a Couple", "href": "/refer-a-couple"}
+    {"label": "Contact", "href": "/contact"}
   ],
   "footerNav": [
     {"label": "Home", "href": "/home"},
     {"label": "Packages", "href": "/packages"},
     {"label": "Listen", "href": "/listen"},
-    {"label": "Contact", "href": "/contact"},
-    {"label": "Refer a Couple", "href": "/refer-a-couple"}
+    {"label": "Contact", "href": "/contact"}
   ],
   "footerSlogan": {
     "line1": "Memories for a lifetime",

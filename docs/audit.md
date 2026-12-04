@@ -6,6 +6,8 @@ Source: the public site at <https://www.slowverb.com.au/> (Squarespace 7.1). Ori
 
 This is an audit only. No site was built. DNS, Squarespace, GitHub Pages, and the live domain were not changed. No form was submitted. No credentials were collected.
 
+Update, 4 December 2026: the static site no longer publishes the Refer a Couple offer. `/refer-a-couple` and `/referral-thanks` redirect to `/`. The inventory below still describes the Squarespace site as it was on the audit date. Squarespace itself was not edited.
+
 The GitHub repo `Slowverb-music/slowverb-website` was empty apart from a one-line README (`# slowverb-website`) on `main` (commit `4ed3de1`, "Initial commit"). No earlier feature branch exists. GitHub Pages is not enabled.
 
 ## 1. What the site is
