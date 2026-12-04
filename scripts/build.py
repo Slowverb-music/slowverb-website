@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Slowverb static site into dist/ from content JSON."""
 
+import argparse
 import json
 import shutil
 from html import escape
@@ -15,6 +16,20 @@ ORIGINALS = ROOT / "media" / "originals"
 WEB = ROOT / "media" / "web"
 DIST = ROOT / "dist"
 TEMPLATE = Template((ROOT / "src" / "templates" / "base.html").read_text())
+# Empty for a custom-domain root. "/slowverb-website" for the github.io project site.
+BASE = ""
+
+
+def prefix(path):
+    """Prefix an in-site path. External and already-prefixed URLs are left alone."""
+    if not path or not str(path).startswith("/") or str(path).startswith("//"):
+        return path
+    base = BASE.rstrip("/")
+    if not base:
+        return path
+    if path == base or path.startswith(base + "/"):
+        return path
+    return base + path
 
 WEB_IMAGES = {
     "hero.jpg": ("hero.png", 2200, "JPEG"),
@@ -83,7 +98,7 @@ def header(site, current):
     pills = []
     for item in site["headerNav"]:
         current_attr = ' aria-current="page"' if item["href"] == current else ""
-        pills.append(f'<li><a href="{e(item["href"])}"{current_attr}>{e(item["label"])}</a></li>')
+        pills.append(f'<li><a href="{e(prefix(item["href"]))}"{current_attr}>{e(item["label"])}</a></li>')
     return f'''<header class="site-header">
       <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       <ul class="nav-pills">{''.join(pills)}</ul>
@@ -93,11 +108,11 @@ def header(site, current):
 
 def footer(site):
     links = "".join(
-        f'<a href="{e(item["href"])}">{e(item["label"])}</a>' for item in site["footerNav"]
+        f'<a href="{e(prefix(item["href"]))}">{e(item["label"])}</a>' for item in site["footerNav"]
     )
     slogan = site["footerSlogan"]
     return f'''<footer class="site-footer">
-      <a class="wordmark" href="/home">Slowverb</a>
+      <a class="wordmark" href="{e(prefix("/home"))}">Slowverb</a>
       <nav class="footer-nav" aria-label="Footer">{links}</nav>
       <div class="footer-slogan">
         <div class="f1">{e(slogan["line1"])}</div>
@@ -128,7 +143,7 @@ def step_icon(name):
 
 
 def enquiry_form(contact):
-    return f'''<div class="form-wrap"><form id="sv-form" class="sv-form" action="{e(contact["action"])}" method="POST" data-redirect="{e(contact["redirect"])}">
+    return f'''<div class="form-wrap"><form id="sv-form" class="sv-form" action="{e(contact["action"])}" method="POST" data-redirect="{e(prefix(contact["redirect"]))}">
       <div class="sv-hp" aria-hidden="true"><label for="sv_website">Website</label><input id="sv_website" name="website" type="text" data-honeypot autocomplete="off" tabindex="-1"></div>
       <input type="hidden" data-started name="sv_started" value="">
       <div class="sv-grid sv-two">
@@ -152,13 +167,13 @@ def enquiry_form(contact):
       <input type="hidden" name="_subject" value="{e(contact["subject"])}">
       <input type="hidden" name="Form Type" value="{e(contact["formType"])}">
       <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-      <input type="hidden" name="_redirect" value="{e(contact["redirect"])}">
+      <input type="hidden" name="_redirect" value="{e(prefix(contact["redirect"]))}">
       <button class="sv-btn" type="submit">{e(contact["submit"])}</button>
     </form></div>'''
 
 
 def referral_form(page):
-    return f'''<form id="sv-referral-form" class="sv-form" action="{e(page["action"])}" method="POST" data-redirect="{e(page["redirect"])}">
+    return f'''<form id="sv-referral-form" class="sv-form" action="{e(page["action"])}" method="POST" data-redirect="{e(prefix(page["redirect"]))}">
       <div class="sv-hp" aria-hidden="true"><label for="sv_ref_website">Website</label><input id="sv_ref_website" name="website" type="text" data-honeypot autocomplete="off" tabindex="-1"></div>
       <input type="hidden" data-started name="sv_started" value="">
       <div class="sv-grid sv-two">
@@ -176,7 +191,7 @@ def referral_form(page):
       <input type="hidden" name="_subject" value="{e(page["subject"])}">
       <input type="hidden" name="Form Type" value="{e(page["formType"])}">
       <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-      <input type="hidden" name="_redirect" value="{e(page["redirect"])}">
+      <input type="hidden" name="_redirect" value="{e(prefix(page["redirect"]))}">
       <button class="sv-btn" type="submit">{e(page["submit"])}</button>
     </form>'''
 
@@ -203,7 +218,7 @@ def package_card(block):
           {includes}
         </div>
       </div>
-      <div class="split-media"><img src="/assets/img/{e(block["image"])}" alt="{e(block["alt"])}"></div>
+      <div class="split-media"><img src="{e(prefix("/assets/img/" + block["image"]))}" alt="{e(block["alt"])}"></div>
     </section>'''
 
 
@@ -217,21 +232,21 @@ def home_page(home, testimonials):
     button = home["intro"]["button"]
     video = home["video"]
     return f'''<section class="hero">
-      <img src="/assets/img/{e(home["hero"]["image"])}" alt="{e(home["hero"]["alt"])}">
+      <img src="{e(prefix("/assets/img/" + home["hero"]["image"]))}" alt="{e(home["hero"]["alt"])}">
       <h2>{e(home["hero"]["heading"])}</h2>
     </section>
     <section class="intro">
       <p class="slogan-serif">{e(home["intro"]["line1"])}</p>
       <p class="slogan-sans">{e(home["intro"]["line2"])}</p>
       {paragraphs}
-      <a class="btn" href="{e(button["href"])}">{e(button["label"])}</a>
+      <a class="btn" href="{e(prefix(button["href"]))}">{e(button["label"])}</a>
     </section>
     <section class="video-band">
-      <video autoplay muted loop playsinline poster="/assets/img/landing-poster.jpg">
-        <source src="/assets/video/{e(video["file"])}" type="video/mp4">
+      <video autoplay muted loop playsinline poster="{e(prefix("/assets/img/landing-poster.jpg"))}">
+        <source src="{e(prefix("/assets/video/" + video["file"]))}" type="video/mp4">
       </video>
       <h3>{e(video["heading"])}</h3>
-      <a class="btn" href="{e(video["button"]["href"])}">{e(video["button"]["label"])}</a>
+      <a class="btn" href="{e(prefix(video["button"]["href"]))}">{e(video["button"]["label"])}</a>
     </section>
     <section class="quotes" data-quotes>
       <button class="quote-btn" type="button" data-prev aria-label="Previous">‹</button>
@@ -252,16 +267,16 @@ def packages_page(page):
     return f'''<h4 class="page-kicker">{e(page["kicker"])}</h4>
     <div class="lede">{intro}</div>
     <section class="split split-music">
-      <div class="split-media"><img src="/assets/img/{e(page["style"]["image"])}" alt="{e(page["style"]["alt"])}"></div>
+      <div class="split-media"><img src="{e(prefix("/assets/img/" + page["style"]["image"]))}" alt="{e(page["style"]["alt"])}"></div>
       <div class="split-copy"><h3>{e(page["style"]["title"])}</h3>{style_ps}</div>
     </section>
     {package_card(page["golden"])}
     {package_card(page["full"])}
     <section class="video-band dj">
-      <video autoplay muted loop playsinline poster="/assets/img/dj-poster.jpg">
-        <source src="/assets/video/{e(video["file"])}" type="video/mp4">
+      <video autoplay muted loop playsinline poster="{e(prefix("/assets/img/dj-poster.jpg"))}">
+        <source src="{e(prefix("/assets/video/" + video["file"]))}" type="video/mp4">
       </video>
-      <a class="btn" href="{e(video["button"]["href"])}">{e(video["button"]["label"])}</a>
+      <a class="btn" href="{e(prefix(video["button"]["href"]))}">{e(video["button"]["label"])}</a>
     </section>
     <section class="faq"><h2>{e(page["faqTitle"])}</h2>{''.join(faq)}</section>'''
 
@@ -293,17 +308,17 @@ def referral_page(page):
     return f'''<section class="refer-hero"><h3>{e(page["heading"])}</h3>{subs}</section>
     <section class="how">
       <div class="how-copy"><h2>{e(page["how"]["title"])}</h2>{steps}</div>
-      <div class="split-media"><img src="/assets/img/{e(page["how"]["image"])}" alt="{e(page["how"]["alt"])}"></div>
+      <div class="split-media"><img src="{e(prefix("/assets/img/" + page["how"]["image"]))}" alt="{e(page["how"]["alt"])}"></div>
     </section>
     <section class="partner">
       <div>{referral_form(page)}</div>
       <div class="partner-copy">
         <p>{e(partner["text"])}</p>
         <p><a href="{e(partner["link"])}">{e(partner["linkLabel"])}</a></p>
-        <img src="/assets/img/{e(partner["logo"])}" alt="{e(partner["logoAlt"])}">
+        <img src="{e(prefix("/assets/img/" + partner["logo"]))}" alt="{e(partner["logoAlt"])}">
       </div>
     </section>
-    <div class="wide-photo"><img src="/assets/img/{e(partner["photo"])}" alt="{e(partner["photoAlt"])}"></div>'''
+    <div class="wide-photo"><img src="{e(prefix("/assets/img/" + partner["photo"]))}" alt="{e(partner["photoAlt"])}"></div>'''
 
 
 def thanks_page(page, playlist, site):
@@ -317,7 +332,7 @@ def thanks_page(page, playlist, site):
 
 def image_host(page):
     imgs = "".join(
-        f'<img src="/assets/img/{e(img["file"])}" alt="{e(img["alt"])}" width="205" height="205">'
+        f'<img src="{e(prefix("/assets/img/" + img["file"]))}" alt="{e(img["alt"])}" width="205" height="205">'
         for img in page["images"]
     )
     return f'<div class="logos">{imgs}</div>'
@@ -334,7 +349,10 @@ def render(site, page, content, current_path):
         og_description=og_desc,
         twitter_description=tw_desc,
         canonical=e(page["canonical"]),
-        og_image="https://www.slowverb.com.au/assets/img/hero.jpg",
+        og_image=e(prefix("/assets/img/hero.jpg")),
+        favicon=e(prefix("/assets/img/favicon.png")),
+        stylesheet=e(prefix("/assets/css/site.css")),
+        script=e(prefix("/assets/js/site.js")),
         header=header(site, current_path if current_path != "/home" else "/"),
         footer=footer(site),
         content=content,
@@ -363,6 +381,18 @@ def sitemap(urls):
 
 
 def main():
+    global BASE
+    parser = argparse.ArgumentParser(description="Build the Slowverb static site into dist/.")
+    parser.add_argument(
+        "--base",
+        default="",
+        help="URL prefix for links and assets. Example: /slowverb-website. "
+        "Omit this for a root-relative build used on the custom domain.",
+    )
+    args = parser.parse_args()
+    BASE = (args.base or "").strip().rstrip("/")
+    if BASE and not BASE.startswith("/"):
+        BASE = "/" + BASE
     optimise()
     if DIST.exists():
         shutil.rmtree(DIST)

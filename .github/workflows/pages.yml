@@ -1,9 +1,14 @@
-# Manual only. This does not enable GitHub Pages and it does not run on push.
-# Sam turns Pages on later, then runs this workflow himself. Do not add a CNAME here.
+# Manual only. No CNAME and no custom domain. The default base path is the
+# github.io project site. Run again with an empty base when the custom domain is live.
 name: Deploy GitHub Pages
 
 on:
   workflow_dispatch:
+    inputs:
+      base:
+        description: "URL base path. /slowverb-website for the github.io preview. Empty for a custom-domain root."
+        required: false
+        default: "/slowverb-website"
 
 permissions:
   contents: read
@@ -25,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow && python3 scripts/build.py
+      - run: pip install pillow && python3 scripts/build.py --base "${{ github.event.inputs.base }}"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

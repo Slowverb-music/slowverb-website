@@ -10,6 +10,8 @@ From the repo root:
 python3 -m pip install pillow
 python3 scripts/build.py
 python3 -m http.server 8765 --directory dist
+
+That build uses root-relative paths, which is what the custom domain will need. The GitHub Pages preview is a project site, so the workflow builds with `--base /slowverb-website` instead. Do not add a CNAME file for that preview.
 ```
 
 Open http://127.0.0.1:8765/ . The server has to be rooted at `dist/` because links start with `/`.

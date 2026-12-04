@@ -3,56 +3,56 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/assets/fonts/open-sans-400-normal-latin.woff2") format("woff2");
+  src: url("../fonts/open-sans-400-normal-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Open Sans";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/assets/fonts/open-sans-600-normal-latin.woff2") format("woff2");
+  src: url("../fonts/open-sans-600-normal-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Open Sans";
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("/assets/fonts/open-sans-800-normal-latin.woff2") format("woff2");
+  src: url("../fonts/open-sans-800-normal-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Playfair Display";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("/assets/fonts/playfair-display-400-italic-latin.woff2") format("woff2");
+  src: url("../fonts/playfair-display-400-italic-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Playfair Display";
   font-style: italic;
   font-weight: 500;
   font-display: swap;
-  src: url("/assets/fonts/playfair-display-500-italic-latin.woff2") format("woff2");
+  src: url("../fonts/playfair-display-500-italic-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: Inter;
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/assets/fonts/inter-700-normal-latin.woff2") format("woff2");
+  src: url("../fonts/inter-700-normal-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: Inter;
   font-style: normal;
   font-weight: 900;
   font-display: swap;
-  src: url("/assets/fonts/inter-900-normal-latin.woff2") format("woff2");
+  src: url("../fonts/inter-900-normal-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Cormorant Garamond";
   font-style: italic;
   font-weight: 500;
   font-display: swap;
-  src: url("/assets/fonts/cormorant-garamond-500-italic-latin.woff2") format("woff2");
+  src: url("../fonts/cormorant-garamond-500-italic-latin.woff2") format("woff2");
 }
 
 :root {
