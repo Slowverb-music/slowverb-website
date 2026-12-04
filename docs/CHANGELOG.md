@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — heading weight
+
+Large Open Sans titles now use the Bold file. Squarespace asks for Regular, but its Open Sans Regular draws as heavily as the current Bold cut. The slogan uses Tinos Italic, which is the font the live page actually paints when Playfair Display is not available. SOUNDTRACKED uses Inter Bold, the face the live page paints for a requested weight of 900.
+
 ## 2026-12-04
 
 The Refer a Couple offer is withdrawn on the new site. The live Squarespace site was not changed.

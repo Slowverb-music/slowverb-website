@@ -15,6 +15,20 @@
 @font-face {
   font-family: "Open Sans";
   font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/open-sans-700-normal-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: Tinos;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/tinos-400-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
   font-weight: 800;
   font-display: swap;
   src: url("../fonts/open-sans-800-normal-latin.woff2") format("woff2");
@@ -209,9 +223,10 @@ button, input, select, textarea { font-family: inherit; }
   max-width: 1102px;
   padding: 0 24px;
   text-align: center;
-  font-weight: 400;
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(40px, 1.63vw + 34px, 57.5px);
-  line-height: 0.99;
+  line-height: 0.994;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--peach);
@@ -225,7 +240,7 @@ button, input, select, textarea { font-family: inherit; }
 .slogan-sans { max-width: 824px; }
 .slogan-serif {
   margin: 0;
-  font-family: var(--serif);
+  font-family: Tinos, "Times New Roman", serif;
   font-style: italic;
   font-weight: 400;
   font-size: clamp(38px, 7vw, 140px);
@@ -237,7 +252,8 @@ button, input, select, textarea { font-family: inherit; }
 .slogan-sans {
   margin: 0 0 0.35em;
   font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-  font-weight: 900;
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(38px, 7vw, 140px);
   line-height: 0.89;
   letter-spacing: -0.03em;
@@ -297,9 +313,10 @@ button, input, select, textarea { font-family: inherit; }
 }
 .video-band h3 {
   margin: 0;
-  font-weight: 400;
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(40px, 6.3vw, 90px);
-  line-height: 0.91;
+  line-height: 0.911;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #fff;
@@ -394,9 +411,9 @@ button, input, select, textarea { font-family: inherit; }
 .footer-nav a:hover { opacity: 0.7; }
 .footer-slogan { justify-self: end; text-align: left; }
 .footer-slogan .f1 {
-  font-family: var(--serif);
+  font-family: Tinos, "Times New Roman", serif;
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   font-size: clamp(18px, 1.6vw, 26px);
   letter-spacing: 0.018em;
   line-height: 1.15;
@@ -415,9 +432,10 @@ button, input, select, textarea { font-family: inherit; }
   margin: 0;
   padding: 90px var(--pad) 0;
   text-align: center;
-  font-weight: 400;
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(64px, 16.65vw, 240px);
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--accent);
@@ -448,7 +466,8 @@ button, input, select, textarea { font-family: inherit; }
   text-align: center;
   color: var(--peach);
   font-size: clamp(44px, 5.5vw + 22px, 101px);
-  font-weight: 400;
+  font-weight: 700;
+  font-synthesis: none;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
@@ -467,9 +486,10 @@ button, input, select, textarea { font-family: inherit; }
 .package h3 {
   margin: 0 0 0.45em;
   color: var(--blue);
-  font-weight: 400;
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(59.5px, 2.9vw + 48.2px, 90.3px);
-  line-height: 0.92;
+  line-height: 0.911;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
@@ -500,8 +520,10 @@ button, input, select, textarea { font-family: inherit; }
 .faq h2 {
   margin: 0 0 1.5rem;
   text-align: center;
-  font-weight: 400;
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(40px, 1.63vw + 34px, 57.5px);
+  line-height: 0.994;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
@@ -541,8 +563,8 @@ button, input, select, textarea { font-family: inherit; }
   color: var(--accent);
 }
 .listen-head { text-align: center; padding: 180px var(--pad) 0; }
-.listen-head h3 { font-size: clamp(48px, 2.93vw + 48px, 90px); line-height: 0.95; margin: 0 auto; max-width: 657px; }
-.listen-head h2 { font-size: clamp(40px, 1.63vw + 34px, 57.5px); line-height: 1; margin: 168px auto 0; max-width: 546px; }
+.listen-head h3 { font-size: clamp(48px, 2.93vw + 48px, 90px); line-height: 0.911; font-weight: 700; font-synthesis: none; margin: 0 auto; max-width: 657px; }
+.listen-head h2 { font-size: clamp(40px, 1.63vw + 34px, 57.5px); line-height: 0.994; font-weight: 700; font-synthesis: none; margin: 168px auto 0; max-width: 546px; }
 .videos { display: flex; flex-direction: column; align-items: center; gap: 36px; padding: 2.5rem var(--pad) 4rem; }
 .video-frame {
   width: min(420px, 100%);
@@ -558,9 +580,10 @@ button, input, select, textarea { font-family: inherit; }
   margin: 0;
   padding-top: 200px;
   text-align: center;
-  font-weight: 400;
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(48px, 2.93vw + 48px, 90px);
-  line-height: 0.95;
+  line-height: 0.911;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--accent);
@@ -570,14 +593,15 @@ button, input, select, textarea { font-family: inherit; }
   max-width: 546px;
   text-align: center;
   color: var(--blue);
-  font-weight: 400;
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(48px, 5vw + 20px, 92px);
-  line-height: 0.92;
+  line-height: 0.911;
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 .music-line em { font-style: italic; font-weight: 400; }
-.music-line strong { font-weight: 800; }
+.music-line strong { font-weight: 700; }
 
 .form-wrap { display: flex; justify-content: center; padding: 0 var(--pad) 5rem; }
 .sv-form {
@@ -787,7 +811,7 @@ button, input, select, textarea { font-family: inherit; }
     max-width: 318px;
     padding: 0;
     margin-bottom: 74px;
-    font-weight: 600;
+    font-weight: 700;
   }
   .intro { padding-top: 45px; }
 }
