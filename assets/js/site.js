@@ -1,8 +1,15 @@
 (function () {
   var header = document.querySelector(".site-header");
   if (header) {
+    var hero = header.classList.contains("site-header--overlay")
+      ? document.querySelector(".hero")
+      : null;
     var onScroll = function () {
-      header.classList.toggle("scrolled", window.scrollY > 10);
+      if (hero) {
+        header.classList.toggle("is-solid", hero.getBoundingClientRect().bottom <= header.offsetHeight + 1);
+      } else {
+        header.classList.toggle("scrolled", window.scrollY > 10);
+      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
