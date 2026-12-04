@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — slogan typeface
+
+The words “Memories for a lifetime” now use IM Fell English Italic, a free storybook serif (SIL Open Font License, file in `src/fonts/`). This is the large orange line on the home page and the same line in the footer on every page. The colour, uppercase treatment on the home line, and the footer’s title case stay as they were. SOUNDTRACKED and every other heading are unchanged. The home line’s line spacing is opened slightly so the italic R does not collide with the line below.
+
 ## 2026-12-04 — heading weight
 
 Large Open Sans titles now use the Bold file. Squarespace asks for Regular, but its Open Sans Regular draws as heavily as the current Bold cut. The slogan uses Tinos Italic, which is the font the live page actually paints when Playfair Display is not available. SOUNDTRACKED uses Inter Bold, the face the live page paints for a requested weight of 900.

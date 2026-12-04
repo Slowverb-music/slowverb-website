@@ -54,7 +54,7 @@ These do not change the layout. They are listed so a later SEO pass knows what a
 - Alt text where Squarespace had none: the hero is “Slowverb” (the wordmark in the photo), the Pavilion pictures name The Pavilion Kitchen, and the two small logos are “Slowverb”. The three packages photos keep the live alt text.
 - `/image-host` and `/new-page` still have no description. `/refer-a-couple` and `/referral-thanks` are redirects to `/` and are marked `noindex`.
 - The five films are the same YouTube videos, embedded directly instead of through Squarespace’s embed.ly wrapper.
-- Playfair Display, Inter, and Cormorant Garamond are files in the repo. The live CSS names those families, but Squarespace only delivers Open Sans and Epilogue, so the slogan depended on fonts installed on the visitor’s computer.
+- Playfair Display, Inter, and Cormorant Garamond are files in the repo. The live CSS names those families, but Squarespace only delivers Open Sans and Epilogue, so some display type depended on fonts installed on the visitor’s computer. “Memories for a lifetime” is IM Fell English Italic, also a file in the repo.
 - The share image is the local hero, not a Squarespace CDN URL.
 - `robots.txt` allows the site and points at the sitemap. It does not copy Squarespace’s list of blocked AI crawlers.
 
