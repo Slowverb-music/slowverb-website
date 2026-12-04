@@ -29,6 +29,12 @@
     show(0);
   });
 
+  document.querySelectorAll(".video-band video").forEach(function (video) {
+    var show = function () { video.classList.add("is-ready"); };
+    if (video.readyState >= 2) show();
+    video.addEventListener("loadeddata", show);
+  });
+
   document.querySelectorAll(".acc button").forEach(function (button) {
     button.addEventListener("click", function () {
       var item = button.closest(".acc");

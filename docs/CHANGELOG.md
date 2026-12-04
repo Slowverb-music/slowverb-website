@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — slogan spacing and mobile width
+
+The Pinyon Script line spacing is a little tighter on the home slogan and in the footer. On a phone, the packages page no longer grows wider than the screen, so the Get In Touch film and the FAQ block run edge to edge. The film’s still picture sits behind the video, so the button stays readable if the video has not started.
+
 ## 2026-12-04 — Pinyon Script slogan
 
 “Memories for a Lifetime” on the home page and in the footer now uses Pinyon Script, a formal script (SIL Open Font License, file in `src/fonts/`). It is set in title case, with no uppercase transform and no synthetic bold or italic. The colour stays `#f48847`. The home line is larger than the previous serif so the script has a similar width, and the line spacing leaves room for the swashes. IM Fell English is no longer in the built site.
