@@ -94,12 +94,13 @@ def copy_assets():
             stray.unlink()
 
 
-def header(site, current):
+def header(site, current, overlay=False):
     pills = []
     for item in site["headerNav"]:
         current_attr = ' aria-current="page"' if item["href"] == current else ""
         pills.append(f'<li><a href="{e(prefix(item["href"]))}"{current_attr}>{e(item["label"])}</a></li>')
-    return f'''<header class="site-header">
+    klass = "site-header site-header--overlay" if overlay else "site-header"
+    return f'''<header class="{klass}">
       <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       <ul class="nav-pills">{''.join(pills)}</ul>
       <div class="lang" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 6 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-6-3.8-9s1.3-6.2 3.8-9z"/></svg> English</div>
@@ -300,7 +301,11 @@ def render(site, page, content, current_path):
         favicon=e(prefix("/assets/img/favicon.png")),
         stylesheet=e(prefix("/assets/css/site.css")),
         script=e(prefix("/assets/js/site.js")),
-        header=header(site, current_path if current_path != "/home" else "/"),
+        header=header(
+            site,
+            current_path if current_path != "/home" else "/",
+            overlay=current_path in ("/", "/home"),
+        ),
         footer=footer(site),
         content=content,
     )

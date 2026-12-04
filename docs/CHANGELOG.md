@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — homepage header
+
+On the homepage only, the menu sits on the hero photo instead of a beige bar. It stays put while you scroll, and turns into the peach bar once the photo has gone. Other pages are unchanged.
+
 ## 2026-12-04 — slogan spacing and mobile width
 
 The Pinyon Script line spacing is a little tighter on the home slogan and in the footer. On a phone, the packages page no longer grows wider than the screen, so the Get In Touch film and the FAQ block run edge to edge. The film’s still picture sits behind the video, so the button stays readable if the video has not started.

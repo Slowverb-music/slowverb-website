@@ -191,6 +191,10 @@ button, input, select, textarea { font-family: inherit; }
   height: 1px;
   background: #fff;
 }
+.site-header--overlay + main .hero { margin-top: -91px; }
+.site-header--overlay:not(.is-solid) .lang { color: #fff; }
+.site-header--overlay.is-solid { background: var(--peach); }
+.site-header--overlay.is-solid .menu-toggle span { background: var(--ink); }
 
 .hero {
   position: relative;
@@ -784,6 +788,7 @@ button, input, select, textarea { font-family: inherit; }
 
 @media (max-width: 767px) {
   .site-header { min-height: 65px; justify-content: flex-end; }
+  .site-header--overlay + main .hero { margin-top: -65px; }
   .lang { display: none; }
   .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav-pills {
