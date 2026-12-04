@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — Pinyon Script slogan
+
+“Memories for a Lifetime” on the home page and in the footer now uses Pinyon Script, a formal script (SIL Open Font License, file in `src/fonts/`). It is set in title case, with no uppercase transform and no synthetic bold or italic. The colour stays `#f48847`. The home line is larger than the previous serif so the script has a similar width, and the line spacing leaves room for the swashes. IM Fell English is no longer in the built site.
+
 ## 2026-12-04 — slogan typeface
 
 The words “Memories for a lifetime” now use IM Fell English Italic, a free storybook serif (SIL Open Font License, file in `src/fonts/`). This is the large orange line on the home page and the same line in the footer on every page. The colour, uppercase treatment on the home line, and the footer’s title case stay as they were. SOUNDTRACKED and every other heading are unchanged. The home line’s line spacing is opened slightly so the italic R does not collide with the line below.
