@@ -343,8 +343,10 @@ def render(site, page, content, current_path):
     meta = f'<meta name="description" content="{e(description)}">' if description else ""
     og_desc = f'<meta property="og:description" content="{e(description)}">' if description else ""
     tw_desc = f'<meta name="twitter:description" content="{e(description)}">' if description else ""
+    robots = '<meta name="robots" content="noindex, nofollow">' if BASE else ""
     html = TEMPLATE.safe_substitute(
         title=e(page["title"]),
+        robots=robots,
         meta_description=meta,
         og_description=og_desc,
         twitter_description=tw_desc,
